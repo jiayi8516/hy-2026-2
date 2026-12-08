@@ -145,6 +145,45 @@ html[data-theme=light] #base-halo-rear ellipse[stroke],html[data-theme=light] #b
 html[data-theme=light] #base-orbit-inner{opacity:.3}
 html[data-theme=light] #base-floor-reflection{fill:url(#day-pink-violet-reflection)}
 
+/* Make functional minor branches legible without promoting decorative twigs. */
+html[data-theme=light] #metro-lines [data-base-width="4.2"],html[data-theme=light] #metro-lines [data-base-width="3.0"]{opacity:.85}
+html[data-theme=light] #metro-lines [data-base-width="4.2"] .fiber-body,html[data-theme=light] #metro-lines [data-base-width="3.0"] .fiber-body{stroke-opacity:1}
+html[data-theme=light] #metro-lines [data-line-source="segment-23-북한산우이-성신여대입구"] .fiber-body{stroke:#9aad62}
+html[data-theme=light] #metro-lines [data-line-source="segment-24-신설동-성수"] .fiber-body,html[data-theme=light] #metro-lines [data-line-source="segment-25-신당-성수"] .fiber-body{stroke:#6ba17a}
+html[data-theme=light] #metro-lines [data-line-source="branch-청계산입구"] .fiber-body{stroke:#c68d79}
+html[data-theme=light] #metro-lines [data-line-source="segment-30-가락시장-대모산입구"] .fiber-body{stroke:#cc936b}
+html[data-theme=light] #metro-lines [data-line-source="branch-이정"] .fiber-body{stroke:#8fa163}
+html[data-theme=light] svg.focus #metro-lines [data-base-width="4.2"],html[data-theme=light] svg.focus #metro-lines [data-base-width="3.0"]{opacity:.22}
+.search-intro .purpose-copy{display:block;margin:10px 0 0;font-size:13px;line-height:1.65;color:#b2bfd1}
+.comparison-criteria{padding:10px 11px;margin:-4px 0 16px;background:#8ca7c80a;border:1px solid var(--line);border-radius:9px}
+.comparison-criteria p{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin:0;font-size:12px;line-height:1.65;color:#c0cddd}
+.comparison-criteria p+p{margin-top:5px}.comparison-criteria strong{font-weight:650;color:#e6a6d0}.comparison-criteria p:last-child strong{color:#a0dfcc}
+html[data-theme=light] .search-intro .purpose-copy{color:#5d7189}
+html[data-theme=light] .comparison-criteria{background:#f5f8fc;border-color:#dfe7f1}
+html[data-theme=light] .comparison-criteria p{color:#5d7189}
+html[data-theme=light] .comparison-criteria strong{color:#aa3874}
+html[data-theme=light] .comparison-criteria p:last-child strong{color:#2e7863}
+.summary-card .duration{font-size:clamp(21px,1.7vw,28px);letter-spacing:-.045em}
+.detail-heading:after{content:'이동 순서'}
+
+/* Increase only the contrast of the decorative grey twig layer in day mode. */
+html[data-theme=light] #decoration-twigs .fiber-strand{opacity:.58}
+html[data-theme=light] #decoration-twigs .fiber-strand .fiber-body{stroke:#8f9db2;stroke-opacity:.85}
+html[data-theme=light] svg.focus #decoration-twigs .fiber-strand{opacity:.24}
+
+/* Compact comparison guidance integrated into each route card. */
+.search-intro .purpose-copy{font-size:12px;line-height:1.55;margin:8px 0 0}
+.summary-card .card-subtitle{font-size:12px;line-height:1.5;margin:6px 0 17px;min-height:18px;color:#bac7d9}
+html[data-theme=light] .summary-card .card-subtitle{color:#687c95}
+.comparison-rule-note{display:flex;align-items:flex-start;gap:6px;margin:12px 0 0;padding:0;border:0;background:none;font-size:12px;line-height:1.6;color:#a9b9cf}
+.comparison-rule-note>span:first-child{flex-shrink:0}
+html[data-theme=light] .comparison-rule-note{color:#687d95}
+
+/* Opacity-only previews preserve route motion and geometry. */
+#legacy-route-overlays>g,#additional-routes>g{transition:opacity 180ms ease}
+.summary-card{transition:border-color 180ms ease,box-shadow 180ms ease}
+.summary-card.is-preview:enabled{border-color:var(--card-accent);box-shadow:0 0 0 1px var(--card-accent),0 0 16px var(--card-glow)}
+@media(prefers-reduced-motion:reduce){#legacy-route-overlays>g,#additional-routes>g,.summary-card{transition:none}}
 </style>
 </head>
 <body>
@@ -156,7 +195,7 @@ html[data-theme=light] #base-floor-reflection{fill:url(#day-pink-violet-reflecti
     </nav></header>
 <main class="app-shell">
 <aside class="search-panel panel" aria-labelledby="search-heading">
-  <div class="search-intro"><h2 class="section-heading" id="search-heading"><span class="heading-icon" aria-hidden="true">⌕</span>경로 검색 <small>ROUTE SEARCH</small></h2><p>나에게 맞는 이동 경로를 찾아보세요.</p></div>
+  <div class="search-intro"><h2 class="section-heading" id="search-heading"><span class="heading-icon" aria-hidden="true">⌕</span>경로 검색 <small>출발·도착역</small></h2><p class="purpose-copy">시간·환승을 비교해 선택하세요.</p></div>
   <form id="journey-search">
     <div class="trip-controls" role="group" aria-label="출발역과 도착역 선택">
       <div class="trip-field"><label for="origin-select">출발역 <span>FROM</span></label><div class="select-shell"><i class="field-dot" aria-hidden="true"></i><select id="origin-select"></select></div></div>
@@ -710,8 +749,9 @@ html[data-theme=light] #base-floor-reflection{fill:url(#day-pink-violet-reflecti
   <div class="map-footnote"><span><i class="sw e" aria-hidden="true"></i>편안한 길 (EASY)</span><span><i class="sw" aria-hidden="true"></i>빠른 길 (FAST)</span></div>
 </section>
 <aside class="comparison-panel panel" aria-labelledby="comparison-heading">
-  <div class="compare-summary"><h2 class="section-heading comparison-title" id="comparison-heading"><span class="heading-icon" aria-hidden="true">↗</span>경로 비교 <small>ROUTE COMPARISON</small></h2>
-    <div class="comparison-cards"><button type="button" class="summary-card fast" data-summary-kind="fast" aria-pressed="false"><span class="card-title">FAST ROUTE</span><span class="card-subtitle">빠르게 도착하는 길</span><strong class="duration" data-value="duration">—</strong><span class="card-metrics"><span class="card-metric"><span data-icon="walk"></span><span data-value="walking">— m Walking</span></span><span class="card-metric"><span data-icon="transfer"></span><span data-value="transfers">— Transfer</span></span><span class="card-metric effort"><span data-icon="fast"></span><span data-value="effort">—</span></span></span></button><button type="button" class="summary-card easy" data-summary-kind="easy" aria-pressed="false"><span class="card-title">EASY ROUTE</span><span class="card-subtitle">편안하게 가는 길</span><strong class="duration" data-value="duration">—</strong><span class="card-metrics"><span class="card-metric"><span data-icon="walk"></span><span data-value="walking">— m Walking</span></span><span class="card-metric"><span data-icon="transfer"></span><span data-value="transfers">— Transfer</span></span><span class="card-metric effort"><span data-icon="easy"></span><span data-value="effort">—</span></span></span></button></div>
+  <div class="compare-summary"><h2 class="section-heading comparison-title" id="comparison-heading"><span class="heading-icon" aria-hidden="true">↗</span>경로 비교 <small>시간·환승·도보</small></h2>
+    <div class="comparison-cards"><button type="button" class="summary-card fast" data-summary-kind="fast" aria-pressed="false"><span class="card-title">FAST ROUTE</span><span class="card-subtitle">소요시간 우선</span><strong class="duration" data-value="duration">—</strong><span class="card-metrics"><span class="card-metric"><span data-icon="walk"></span><span data-value="walking">도보 — m</span></span><span class="card-metric"><span data-icon="transfer"></span><span data-value="transfers">환승 —회</span></span><span class="card-metric effort"><span data-icon="fast"></span><span data-value="effort">—</span></span></span></button><button type="button" class="summary-card easy" data-summary-kind="easy" aria-pressed="false"><span class="card-title">EASY ROUTE</span><span class="card-subtitle">환승 횟수 우선</span><strong class="duration" data-value="duration">—</strong><span class="card-metrics"><span class="card-metric"><span data-icon="walk"></span><span data-value="walking">도보 — m</span></span><span class="card-metric"><span data-icon="transfer"></span><span data-value="transfers">환승 —회</span></span><span class="card-metric effort"><span data-icon="easy"></span><span data-value="effort">—</span></span></span></button></div>
+    <p class="comparison-rule-note"><span aria-hidden="true">ⓘ</span><span>환승 횟수가 같으면 소요시간을 비교해요.</span></p>
     <table class="comparison-table" aria-label="빠른 길과 편안한 길 비교"><thead class="sr-only"><tr><th>비교 항목</th><th>FAST</th><th>EASY</th></tr></thead><tbody><tr><th scope="row">♧ 도보 거리</th><td data-compare-walk="fast">—</td><td data-compare-walk="easy">—</td></tr><tr><th scope="row">⇄ 환승 횟수</th><td data-compare-transfer="fast">—</td><td data-compare-transfer="easy">—</td></tr></tbody></table>
     <p id="same-route-note" class="same-route-note" hidden>두 경로가 같아요. 같은 경로 정보를 표시합니다.</p>
   </div>
@@ -722,7 +762,7 @@ html[data-theme=light] #base-floor-reflection{fill:url(#day-pink-violet-reflecti
     <div id="journey-empty" class="empty-comparison">출발역과 도착역을 선택하면<br>경로 상세가 표시됩니다.</div>
     <ol id="journey-timeline" class="journey-timeline" role="tabpanel" aria-labelledby="detail-heading" hidden></ol>
   </div>
-  <p class="panel-note">ⓘ 예시 데이터입니다. 실시간 운행 정보가 아닙니다.</p>
+  <p class="panel-note">ⓘ 예상시간·도보 거리는 예시·추정값이며 실시간 운행 정보가 아닙니다.</p>
 </aside>
 </main>
 <script>
@@ -769,7 +809,8 @@ function estimateWalkingMeters(route){
 var detailKind='easy';
 var metricIcons={walk:'<circle cx="13" cy="4" r="2"/><path d="m11 8-3 5m4-5 3 5 4 1m-8-2-1 5-4 5m6-8 4 7M8 10l-4 3"/>',transfer:'<path d="M3 8h17l-4-4M21 16H4l4 4"/>',fast:'<path d="m13 2-9 12h7l-1 8 10-13h-8z"/>',easy:'<path d="M20 3C9 3 3 8 5 15c2 7 15 5 15-12Z"/><path d="m5 20 11-12"/>'};
 function smallIcon(name){return '<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+metricIcons[name]+'</svg>'}
-function formatJourneyMinutes(minutes){return (minutes>=60?Math.floor(minutes/60)+'h':'')+(minutes%60||minutes<60?(minutes>=60?' ':'')+minutes%60+'min':'')}
+function formatJourneyMinutes(minutes){return (minutes>=60?Math.floor(minutes/60)+'시간':'')+(minutes%60||minutes<60?(minutes>=60?' ':'')+minutes%60+'분':'')}
+function formatJourneyEffort(value){return {'Low Effort':'이동 부담 낮음','Mid Effort':'이동 부담 보통','High Effort':'이동 부담 높음'}[value]||value}
 function existingCardDuration(card){
  if(!card)return null;var result=null;Array.from(card.querySelectorAll('[id]')).some(function(el){var name=el.id.replace(/_\d+$/,''),hour=name.match(/^(\d+)\s*h(?:our)?(?:\s*(\d+)\s*min)?$/),minute=name.match(/^(\d+)\s*min$/);if(hour)result=Number(hour[1])*60+Number(hour[2]||0);else if(minute)result=Number(minute[1]);return result!==null});return result;
 }
@@ -796,7 +837,7 @@ function makeTimeline(model){
 }
 function updateComparisonPanel(){
  var models={fast:comparisonModel('fast'),easy:comparisonModel('easy')},available=!!models.easy||!!models.fast;
- ['fast','easy'].forEach(function(kind){var card=document.querySelector('[data-summary-kind="'+kind+'"]'),model=models[kind];card.disabled=!model;card.classList.toggle('is-current',available&&detailKind===kind);card.setAttribute('aria-pressed',String(available&&detailKind===kind));card.querySelector('[data-value="duration"]').textContent=model?formatJourneyMinutes(model.minutes):'—';card.querySelector('[data-value="walking"]').textContent=model?model.walking+' m Walking':'— m Walking';card.querySelector('[data-value="transfers"]').textContent=model?model.transfers+' '+(model.transfers===1?'Transfer':'Transfers'):'— Transfer';card.querySelector('[data-value="effort"]').textContent=model?model.effort:'—';document.querySelector('[data-compare-walk="'+kind+'"]').textContent=model?model.walking+' m':'—';document.querySelector('[data-compare-transfer="'+kind+'"]').textContent=model?model.transfers+'회':'—';var tab=document.querySelector('[data-detail-kind="'+kind+'"]');tab.disabled=!model;tab.setAttribute('aria-selected',String(available&&detailKind===kind));tab.setAttribute('tabindex',detailKind===kind?'0':'-1')});
+ ['fast','easy'].forEach(function(kind){var card=document.querySelector('[data-summary-kind="'+kind+'"]'),model=models[kind];card.disabled=!model;card.classList.toggle('is-current',available&&detailKind===kind);card.setAttribute('aria-pressed',String(available&&detailKind===kind));card.querySelector('[data-value="duration"]').textContent=model?formatJourneyMinutes(model.minutes):'—';card.querySelector('[data-value="walking"]').textContent=model?'도보 '+model.walking+' m':'도보 — m';card.querySelector('[data-value="transfers"]').textContent=model?'환승 '+model.transfers+'회':'환승 —회';card.querySelector('[data-value="effort"]').textContent=model?formatJourneyEffort(model.effort):'—';document.querySelector('[data-compare-walk="'+kind+'"]').textContent=model?model.walking+' m':'—';document.querySelector('[data-compare-transfer="'+kind+'"]').textContent=model?model.transfers+'회':'—';var tab=document.querySelector('[data-detail-kind="'+kind+'"]');tab.disabled=!model;tab.setAttribute('aria-selected',String(available&&detailKind===kind));tab.setAttribute('tabindex',detailKind===kind?'0':'-1')});
  var same=models.fast&&models.easy&&models.fast.minutes===models.easy.minutes&&models.fast.walking===models.easy.walking&&JSON.stringify(models.fast.metadata)===JSON.stringify(models.easy.metadata);
  document.getElementById('same-route-note').hidden=!same;document.getElementById('journey-empty').hidden=available;document.getElementById('journey-timeline').hidden=!available;
  var journeyTitle=document.getElementById('timeline-journey');journeyTitle.textContent=available?origin+' → '+sel:'';journeyTitle.hidden=!available;
@@ -805,7 +846,32 @@ function updateComparisonPanel(){
  document.querySelector('.comparison-panel').setAttribute('aria-label',available?origin+' → '+sel+' 경로 비교':'경로 비교');
 }
 function selectJourneyDetail(kind){detailKind=kind;mode=kind;document.querySelectorAll('.ctl [data-mode]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.mode===kind))});render()}
+// Temporary card previews never change mode, detail data, or existing route nodes.
+var previewKind=null, previewPointer=null, previewFocus=null;
+function applyRoutePreview(){
+ var kind=previewPointer||previewFocus;
+ if(!sel||sel===origin)kind=null;
+ previewKind=kind;
+ if(kind&&!Array.from(routesHost.children).concat(Array.from(dynamic.children)).some(function(g){return g.dataset.kind===kind})){
+  var geo=routeGeometry(kind);if(geo){var g=document.createElementNS(NS,'g');g.dataset.kind=kind;g.dataset.dest=sel;g.setAttribute('class',origin==='한대앞'?'route '+kind+' show':'dynamic-route '+kind);(origin==='한대앞'?routesHost:dynamic).appendChild(g);showRoute(g,kind,geo);
+   g.querySelectorAll('path').forEach(function(p){if(p.style.strokeDashoffset){p.style.transition='none';p.style.strokeDashoffset=0}});
+   defs.querySelectorAll('[data-draw-mask] path').forEach(function(p){p.style.transition='none';p.style.strokeDashoffset=0});
+  }
+ }
+ [routesHost,dynamic].forEach(function(host){Array.from(host.children).forEach(function(g){var visible=kind?g.dataset.kind===kind:mode==='both'||g.dataset.kind===mode;g.style.opacity=visible?'1':'0';g.style.pointerEvents='none'})});
+ document.querySelectorAll('[data-summary-kind]').forEach(function(card){card.classList.toggle('is-preview',!!kind&&card.dataset.summaryKind===kind)});
+}
+function clearRoutePreview(){previewPointer=null;previewFocus=null;previewKind=null;document.querySelectorAll('[data-summary-kind]').forEach(function(card){card.classList.remove('is-preview')})}
+function initializeRoutePreviews(){document.querySelectorAll('[data-summary-kind]').forEach(function(card){
+ card.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||card.disabled)return;previewPointer=card.dataset.summaryKind;applyRoutePreview()});
+ card.addEventListener('pointerleave',function(){previewPointer=null;applyRoutePreview()});
+ card.addEventListener('pointercancel',function(){previewPointer=null;applyRoutePreview()});
+ card.addEventListener('focus',function(){if(card.matches(':focus-visible')&&!card.disabled){previewFocus=card.dataset.summaryKind;applyRoutePreview()}});
+ card.addEventListener('blur',function(){previewFocus=null;applyRoutePreview()});
+ });window.addEventListener('blur',function(){clearRoutePreview();applyRoutePreview()});}
+
 function initializeComparisonControls(){
+ initializeRoutePreviews();
  document.querySelectorAll('[data-summary-kind]').forEach(function(card){card.addEventListener('click',function(){selectJourneyDetail(card.dataset.summaryKind)})});
  document.querySelectorAll('[data-detail-kind]').forEach(function(tab){tab.addEventListener('click',function(){selectJourneyDetail(tab.dataset.detailKind)});tab.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();var other=tab.dataset.detailKind==='fast'?'easy':'fast';selectJourneyDetail(other);document.querySelector('[data-detail-kind="'+other+'"]').focus()}})});
  document.getElementById('journey-search').addEventListener('submit',function(e){e.preventDefault();if(!sel){destinationSelect.focus();return}render()});
@@ -887,7 +953,7 @@ function polishMotion(){var key=origin+'|'+sel+'|'+mode+'|'+detailKind;if(key===
 
 
 function updateRouteStatus(){var shown=$('.route.show'),displayMode=mode;if(origin==='한대앞'&&sel&&shown.length===1)displayMode=shown[0].dataset.kind;var badge=document.getElementById('mode-badge');badge.dataset.mode=displayMode;badge.textContent=displayMode==='easy'?'편안한 길':displayMode==='fast'?'빠른 길':'경로 비교';msg.textContent=sel?origin+' → '+sel:origin+' 출발 · 도착역을 선택해 주세요'}
-function render(){clearMap();syncTripFocus();$('.card').forEach(function(c){c.classList.remove('show')});if(sel&&sel!==origin){var kinds=mode==='both'?['easy','fast']:[mode];kinds.forEach(function(kind){var geo=routeGeometry(kind);if(!geo)return;var g=document.createElementNS(NS,'g');g.dataset.kind=kind;g.dataset.dest=sel;g.setAttribute('class',origin==='한대앞'?'route '+kind+' show':'dynamic-route '+kind);(origin==='한대앞'?routesHost:dynamic).appendChild(g);showRoute(g,kind,geo);applyCues(kind,geo)})}updateRouteStatus();updateComparisonPanel();layoutLineBadges();polishMotion();nightPresentation()}
+function render(){clearRoutePreview();clearMap();syncTripFocus();$('.card').forEach(function(c){c.classList.remove('show')});if(sel&&sel!==origin){var kinds=mode==='both'?['easy','fast']:[mode];kinds.forEach(function(kind){var geo=routeGeometry(kind);if(!geo)return;var g=document.createElementNS(NS,'g');g.dataset.kind=kind;g.dataset.dest=sel;g.setAttribute('class',origin==='한대앞'?'route '+kind+' show':'dynamic-route '+kind);(origin==='한대앞'?routesHost:dynamic).appendChild(g);showRoute(g,kind,geo);applyCues(kind,geo)})}updateRouteStatus();updateComparisonPanel();layoutLineBadges();polishMotion();nightPresentation()}
 function pick(n){sel=n===sel?null:n;if(sel===origin)sel=null;render()}
 function changeOrigin(){origin=originSelect.value;if(sel===origin)sel=null;document.getElementById('origin-caption').textContent=origin+' 출발 · 도착지 핀을 눌러 보세요';document.title='YOUR ROUTE, YOUR CHOICE · '+origin;render()}
 stations.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;originSelect.appendChild(o)});[''].concat(mainStations).forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n||'도착역 선택';destinationSelect.appendChild(o)});
